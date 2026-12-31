@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DONGHUA 143 AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;
+ background:#080d19;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{text-align:center;padding:22px 0}
+h1{color:#55c7ff;margin-bottom:5px}
+.sub{color:#9baac0}
+.card{
+ background:#141e32;
+ border:1px solid #293b59;
+ border-radius:15px;
+ padding:17px;margin:17px 0;
+}
+h2{font-size:19px}
+label{display:block;margin:14px 0 7px;color:#c6d3e7}
+input,select,button{
+ width:100%;padding:13px;
+ border-radius:9px;
+ border:1px solid #405574;
+ background:#202d43;color:white;
+}
+video{width:100%;margin-top:15px;border-radius:10px}
+button{
+ background:#087fc7;
+ border:0;font-weight:bold;
+ margin-top:15px;
+}
+.speaker{
+ padding:13px;margin-top:12px;
+ border-radius:10px;
+ background:#202d43;
+ border-left:4px solid #4cb8ff;
+}
+.female{border-left-color:#dc82d9}
+small{color:#aabbd1}
+.status{color:#ffcb69;font-size:13px}
+footer{text-align:center;color:#8495ad;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1> DONGHUA 143 AI </h1>
+<p>AI VIDEO DUBBING STUDIO</p>
+<small>Automatic Multi Character Voice Dubbing</small>
+</header>
+
+<div class="card">
+<h2>🎬 Upload Video</h2>
+<input type="file" id="video" accept="video/*">
+<video id="preview" controls hidden></video>
+<p class="sub" id="filename">No video selected</p>
+</div>
+
+<div class="card">
+<h2>🌐 Language Settings</h2>
+<label>Original Language</label>
+<select id="source">
+<option>Auto Detect</option>
+<option>Chinese</option>
+<option>English</option>
+<option>Japanese</option>
+</select>
+
+<label>Dub Language</label>
+<select id="target">
+<option>Hindi</option>
+<option>English</option>
+<option>Bengali</option>
+</select>
+</div>
+
+<div class="card">
+<h2>🎭 Automatic Character Detection</h2>
+<p class="sub">
+AI should identify different speakers and assign
+a consistent voice to each character.
+</p>
+
+<label>Speaker Detection</label>
+<select id="detect">
+<option>Automatic Male & Female Detection</option>
+<option>Automatic Multi Speaker Detection</option>
+</select>
+
+<label>Voice Assignment</label>
+<select>
+<option>Automatically assign different voices</option>
+<option>Manual voice assignment</option>
+</select>
+
+<div class="speaker">
+<strong>👨 Male Character</strong>
+<p>Natural Male Hindi Voice</p>
+<small>Separate voice for each male speaker</small>
+</div>
+
+<div class="speaker female">
+<strong>👩 Female Character</strong>
+<p>Natural Female Hindi Voice</p>
+<small>Separate voice for each female speaker</small>
+</div>
+</div>
+
+<div class="card">
+<h2>🎙️ Voice Settings</h2>
+
+<label>Voice Quality</label>
+<select>
+<option>Natural Emotional Voice</option>
+<option>Natural Male</option>
+<option>Natural Female</option>
+</select>
+
+<label>Emotion</label>
+<select>
+<option>Automatic Emotion</option>
+<option>Happy</option>
+<option>Sad</option>
+<option>Angry</option>
+</select>
+
+<label>Voice Speed</label>
+<select>
+<option>Normal</option>
+<option>Slow</option>
+<option>Fast</option>
+</select>
+
+<button onclick="startDub()">
+START AI DUBBING
+</button>
+<p class="status" id="status">
+AI dubbing engine is not connected yet.
+</p>
+</div>
+
+<footer>
+DONGHUA 143 AI © 2026
+</footer>
+
+<script>
+const videoInput=document.getElementById("video");
+
+videoInput.addEventListener("change",function(){
+ const file=this.files[0];
+ if(file){
+  const player=document.getElementById("preview");
+  player.src=URL.createObjectURL(file);
+  player.hidden=false;
+  document.getElementById("filename").textContent=file.name;
+ }
+});
+
+function startDub(){
+ const file=videoInput.files[0];
+ const status=document.getElementById("status");
+
+ if(!file){
+  status.textContent="Please upload a video first.";
+  return;
+ }
+
+ status.textContent=
+ "Video selected! AI processing backend needs to be connected.";
+}
+</script>
+</body>
+</html>
